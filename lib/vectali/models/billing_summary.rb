@@ -21,6 +21,8 @@ module Vectali
 
     attr_accessor :free_exports
 
+    attr_accessor :free_api_conversions
+
     attr_accessor :web_credits
 
     attr_accessor :api_credits
@@ -59,6 +61,7 @@ module Vectali
         :'mode' => :'mode',
         :'available_plans' => :'availablePlans',
         :'free_exports' => :'freeExports',
+        :'free_api_conversions' => :'freeApiConversions',
         :'web_credits' => :'webCredits',
         :'api_credits' => :'apiCredits',
         :'web_pro' => :'webPro',
@@ -83,8 +86,9 @@ module Vectali
         :'mode' => :'String',
         :'available_plans' => :'Array<String>',
         :'free_exports' => :'BillingSummaryFreeExports',
+        :'free_api_conversions' => :'BillingSummaryFreeExports',
         :'web_credits' => :'BillingSummaryWebCredits',
-        :'api_credits' => :'BillingSummaryWebCredits',
+        :'api_credits' => :'BillingSummaryApiCredits',
         :'web_pro' => :'BillingSummaryWebPro',
         :'api_starter' => :'BillingSummaryApiStarter',
         :'customer_portal_available' => :'Boolean'
@@ -141,6 +145,12 @@ module Vectali
         self.free_exports = nil
       end
 
+      if attributes.key?(:'free_api_conversions')
+        self.free_api_conversions = attributes[:'free_api_conversions']
+      else
+        self.free_api_conversions = nil
+      end
+
       if attributes.key?(:'web_credits')
         self.web_credits = attributes[:'web_credits']
       else
@@ -185,6 +195,10 @@ module Vectali
         invalid_properties.push('invalid value for "free_exports", free_exports cannot be nil.')
       end
 
+      if @free_api_conversions.nil?
+        invalid_properties.push('invalid value for "free_api_conversions", free_api_conversions cannot be nil.')
+      end
+
       if @web_credits.nil?
         invalid_properties.push('invalid value for "web_credits", web_credits cannot be nil.')
       end
@@ -216,6 +230,7 @@ module Vectali
       mode_validator = EnumAttributeValidator.new('String', ["test", "live"])
       return false unless mode_validator.valid?(@mode)
       return false if @free_exports.nil?
+      return false if @free_api_conversions.nil?
       return false if @web_credits.nil?
       return false if @api_credits.nil?
       return false if @web_pro.nil?
@@ -242,6 +257,16 @@ module Vectali
       end
 
       @free_exports = free_exports
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] free_api_conversions Value to be assigned
+    def free_api_conversions=(free_api_conversions)
+      if free_api_conversions.nil?
+        fail ArgumentError, 'free_api_conversions cannot be nil'
+      end
+
+      @free_api_conversions = free_api_conversions
     end
 
     # Custom attribute writer method with validation
@@ -302,6 +327,7 @@ module Vectali
           mode == o.mode &&
           available_plans == o.available_plans &&
           free_exports == o.free_exports &&
+          free_api_conversions == o.free_api_conversions &&
           web_credits == o.web_credits &&
           api_credits == o.api_credits &&
           web_pro == o.web_pro &&
@@ -318,7 +344,7 @@ module Vectali
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [mode, available_plans, free_exports, web_credits, api_credits, web_pro, api_starter, customer_portal_available].hash
+      [mode, available_plans, free_exports, free_api_conversions, web_credits, api_credits, web_pro, api_starter, customer_portal_available].hash
     end
 
     # Builds the object from hash

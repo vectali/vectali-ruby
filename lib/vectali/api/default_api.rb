@@ -97,7 +97,7 @@ module Vectali
     end
 
     # Read current account allowance
-    # Read monthly API allowance (apiStarter.remaining), granted API credits (apiCredits.available), and subscription state. Total available conversions is their sum; granted credits work without a subscription. No purchases or changes. Account request limits depend on the active API plan and are shared with legacy routes and MCP; see x-vectali-plan-limits.
+    # Read monthly API allowance (apiStarter.remaining), free lifetime API trial conversions (freeApiConversions.remaining), and total non-subscription API credits (apiCredits.available, which combines free trial conversions and apiCredits.granted). Total available conversions is apiStarter.remaining + apiCredits.available; free trials and granted credits work without a subscription. No purchases or changes. Account request limits depend on the active API plan and are shared with legacy routes and MCP; see x-vectali-plan-limits.
     # @param [Hash] opts the optional parameters
     # @return [BillingSummary]
     def get_allowance(opts = {})
@@ -106,7 +106,7 @@ module Vectali
     end
 
     # Read current account allowance
-    # Read monthly API allowance (apiStarter.remaining), granted API credits (apiCredits.available), and subscription state. Total available conversions is their sum; granted credits work without a subscription. No purchases or changes. Account request limits depend on the active API plan and are shared with legacy routes and MCP; see x-vectali-plan-limits.
+    # Read monthly API allowance (apiStarter.remaining), free lifetime API trial conversions (freeApiConversions.remaining), and total non-subscription API credits (apiCredits.available, which combines free trial conversions and apiCredits.granted). Total available conversions is apiStarter.remaining + apiCredits.available; free trials and granted credits work without a subscription. No purchases or changes. Account request limits depend on the active API plan and are shared with legacy routes and MCP; see x-vectali-plan-limits.
     # @param [Hash] opts the optional parameters
     # @return [Array<(BillingSummary, Integer, Hash)>] BillingSummary data, response status code and response headers
     def get_allowance_with_http_info(opts = {})

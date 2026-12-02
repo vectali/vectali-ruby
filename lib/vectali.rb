@@ -19,6 +19,7 @@ require 'vectali/configuration'
 
 # Models
 require 'vectali/models/billing_summary'
+require 'vectali/models/billing_summary_api_credits'
 require 'vectali/models/billing_summary_api_starter'
 require 'vectali/models/billing_summary_free_exports'
 require 'vectali/models/billing_summary_web_credits'
@@ -47,3 +48,5 @@ module Vectali
     end
   end
 end
+
+require 'vectali/client'
