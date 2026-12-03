@@ -8,17 +8,14 @@
 
 # Vectali Ruby SDK
 
-Official Ruby client for converting raster artwork to clean SVG, PDF, EPS, and DXF vectors. Requires Ruby 3.2+ and Bundler 4.
+Official Ruby client for converting raster artwork to clean SVG, PDF, EPS, and DXF vectors. Requires Ruby 3.1+ and uses no external runtime gems.
 
-[Documentation](https://vectali.com/docs/) · [Code Examples](https://vectali.com/docs/code-examples/) · [API Keys](https://app.vectali.com/api) · [Pricing](https://vectali.com/pricing/#api) · [API Reference](./REFERENCE.md)
+[Documentation](https://vectali.com/docs/) · [Code Examples](https://vectali.com/docs/code-examples/) · [API Keys](https://app.vectali.com/api) · [Pricing](https://vectali.com/pricing/#api)
 
 ## Install
 
-Install from this GitHub release (`v0.3.1`):
-
 ```bash
-git clone --branch v0.3.1 https://github.com/vectali/vectali-ruby.git
-cd vectali-ruby && bundle install
+gem install vectali
 ```
 
 > Every Vectali account includes **3 free hosted API trial conversions** so you can test end-to-end before choosing a plan.
@@ -60,4 +57,4 @@ File.binwrite('logo.pdf', client.download(result.conversion_id, 'pdf'))
 
 ---
 
-Apache-2.0 · Source & tests in [vectali/api-tooling](https://github.com/vectali/api-tooling) (`v0.3.1`).
+Apache-2.0 · Source & tests in [vectali/api-tooling](https://github.com/vectali/api-tooling) (`v0.4.0`).
