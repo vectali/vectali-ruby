@@ -23,10 +23,16 @@ Gem::Specification.new do |s|
   s.email       = ["support@vectali.com"]
   s.homepage    = "https://vectali.com"
   s.summary     = "Vectali API Ruby Gem"
-  s.description = "Convert supplied PNG/JPG/GIF/BMP/WebP artwork into SVG with PDF, EPS and DXF downloads. Ten API plans range from USD 19/month for 500 credits to USD 1199/month for 100000. See https://vectali.com/pricing/#api for all tiers and https://vectali.com/contact/#volume for larger volumes. One credit per successful conversion, shared with MCP. No rollover. No automatic overages. Failed conversions do not consume allowance. Version 1 uses /api/v1 paths. Breaking changes require a new major version; supported versions receive at least 90 days notice before removal using Deprecation and Sunset response headers. See https://vectali.com/docs/api-lifecycle/."
+  s.description = "Vectali API client for image vectorization and vector downloads"
   s.license     = "Apache-2.0"
   s.required_ruby_version = ">= 2.7"
-  s.metadata    = {}
+  s.metadata    = {
+    "homepage_uri" => "https://vectali.com",
+    "source_code_uri" => "https://github.com/vectali/vectali-ruby",
+    "documentation_uri" => "https://vectali.com/docs/",
+    "bug_tracker_uri" => "https://github.com/vectali/vectali-ruby/issues",
+    "allowed_push_host" => "https://rubygems.org"
+  }
 
   s.add_runtime_dependency 'faraday', '>= 1.0.1', '< 3.0'
   s.add_runtime_dependency 'faraday-multipart'
