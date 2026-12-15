@@ -5,43 +5,62 @@ module Vectali
   class Conversion < Codec::Record
     FIELDS = Codec.immutable({
       allowance_used_this_call: ["allowance_used_this_call", -> { ::Vectali::ConversionAllowanceUsedThisCall }, false, false, false],
+      background_path: ["background_path", -> { ::Vectali::ConversionBackgroundPath }, false, false, false],
+      checkerboard_detected: ["checkerboard_detected", :boolean, false, false, false],
       conversion_id: ["conversion_id", :string, true, false, false],
+      enhance_path: ["enhance_path", -> { ::Vectali::ConversionEnhancePath }, false, false, false],
       format: ["format", -> { ::Vectali::ConversionFormat }, true, false, false],
       optimized_bytes: ["optimized_bytes", :integer, true, false, false],
       paths: ["paths", :integer, true, false, false],
       processing_ms: ["processing_ms", :integer, true, false, false],
       reused_result: ["reused_result", :boolean, false, false, false],
+      stored: ["stored", [:enum, [false]], false, false, false],
       svg: ["svg", :string, true, false, false],
     })
 
     attr_reader :allowance_used_this_call
+    # Background processing path. neural_foreground means the photo background was removed. needs_neural means the background was kept. Transparent images retain their alpha.
+    attr_reader :background_path
+    attr_reader :checkerboard_detected
     attr_reader :conversion_id
+    # Pre-trace restoration path. clean2x means the input was restored and upscaled 2x by Vectali-Clean2x before tracing.
+    attr_reader :enhance_path
     attr_reader :format
     attr_reader :optimized_bytes
     # Artwork path count, excluding clipping paths, masks, definitions and seam helpers. Not a quality score.
     attr_reader :paths
     attr_reader :processing_ms
     attr_reader :reused_result
+    # Present only for a stateless conversion. The conversion ID cannot retrieve artwork.
+    attr_reader :stored
     attr_reader :svg
 
     def initialize(
       allowance_used_this_call: UNSET,
+      background_path: UNSET,
+      checkerboard_detected: UNSET,
       conversion_id: UNSET,
+      enhance_path: UNSET,
       format: UNSET,
       optimized_bytes: UNSET,
       paths: UNSET,
       processing_ms: UNSET,
       reused_result: UNSET,
+      stored: UNSET,
       svg: UNSET
     )
       super(
         allowance_used_this_call: allowance_used_this_call,
+        background_path: background_path,
+        checkerboard_detected: checkerboard_detected,
         conversion_id: conversion_id,
+        enhance_path: enhance_path,
         format: format,
         optimized_bytes: optimized_bytes,
         paths: paths,
         processing_ms: processing_ms,
         reused_result: reused_result,
+        stored: stored,
         svg: svg
       )
     end

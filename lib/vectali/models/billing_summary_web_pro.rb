@@ -5,24 +5,28 @@ module Vectali
   class BillingSummaryWebPro < Codec::Record
     FIELDS = Codec.immutable({
       active: ["active", :boolean, true, false, false],
+      api_conversions: ["apiConversions", -> { ::Vectali::BillingSummaryWebProApiConversions }, false, false, false],
       cancel_at_period_end: ["cancelAtPeriodEnd", :boolean, true, false, false],
       current_period_end: ["currentPeriodEnd", [:union, :string, :null], true, false, false],
       status: ["status", [:union, :string, :null], true, false, false],
     })
 
     attr_reader :active
+    attr_reader :api_conversions
     attr_reader :cancel_at_period_end
     attr_reader :current_period_end
     attr_reader :status
 
     def initialize(
       active: UNSET,
+      api_conversions: UNSET,
       cancel_at_period_end: UNSET,
       current_period_end: UNSET,
       status: UNSET
     )
       super(
         active: active,
+        api_conversions: api_conversions,
         cancel_at_period_end: cancel_at_period_end,
         current_period_end: current_period_end,
         status: status

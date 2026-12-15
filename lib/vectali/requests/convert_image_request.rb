@@ -8,7 +8,7 @@ module Vectali
       path: "/api/v1/vectorize",
       headers: { idempotency_key: "Idempotency-Key" },
       body: {
-        fields: { image: ["image", :binary] },
+        fields: { enhance: ["enhance", -> { ::Vectali::ConvertImageEnhance }], geometric_snap: ["geometric_snap", -> { ::Vectali::ConvertImageGeometricSnap }], geometry_snap: ["geometry_snap", -> { ::Vectali::ConvertImageGeometrySnap }], image: ["image", :binary], palette: ["palette", :string], remove_background: ["remove_background", -> { ::Vectali::ConvertImageRemoveBackground }], remove_checkerboard: ["remove_checkerboard", -> { ::Vectali::ConvertImageRemoveCheckerboard }], store: ["store", -> { ::Vectali::ConvertImageStore }] },
         default: "multipart/form-data",
         media: {
           "multipart/form-data" => [:multipart, :unknown],
@@ -34,22 +34,57 @@ module Vectali
     })
 
     FIELDS = Codec.immutable({
+      enhance: ["enhance", -> { ::Vectali::ConvertImageEnhance }, false, false, false],
+      geometric_snap: ["geometric_snap", -> { ::Vectali::ConvertImageGeometricSnap }, false, false, false],
+      geometry_snap: ["geometry_snap", -> { ::Vectali::ConvertImageGeometrySnap }, false, false, false],
       idempotency_key: ["idempotency_key", :string, false, false, false],
       image: ["image", :binary, true, false, false],
+      palette: ["palette", :string, false, false, false],
+      remove_background: ["remove_background", -> { ::Vectali::ConvertImageRemoveBackground }, false, false, false],
+      remove_checkerboard: ["remove_checkerboard", -> { ::Vectali::ConvertImageRemoveCheckerboard }, false, false, false],
+      store: ["store", -> { ::Vectali::ConvertImageStore }, false, false, false],
     })
 
-    # Recommended: reuse the same key with identical image bytes when retrying. Different bytes with a completed key return 409 idempotency_conflict. Omission creates a fresh key per call.
+    # off disables pre-trace neural restoration (default). auto runs 2x restoration automatically on small or low-resolution artwork up to 512 px per side. clean2x forces 2x pre-trace restoration via Vectali-Clean2x on inputs up to 1024 px per side and 524,288 pixels.
+    attr_reader :enhance
+    # off preserves default fitting. standard recovers source-supported corners, lines and circular arcs. cad retains exact circular geometry for CAD export.
+    attr_reader :geometric_snap
+    # Compatibility alias for geometric_snap.
+    attr_reader :geometry_snap
+    # Recommended: reuse the same key with identical image bytes and cleanup options when retrying a stored conversion. Different bytes or cleanup options with a completed key return 409 idempotency_conflict. Omission creates a fresh key per call.
     attr_reader :idempotency_key
-    # PNG, JPG, GIF, BMP or WebP, up to 10485760 bytes and 4000000 pixels (4096 per side).
+    # PNG, JPG, GIF, BMP or WebP, up to 10485760 bytes and 36000000 pixels (8192 per side). Larger accepted inputs are automatically downscaled to fit 4000000 pixels and 4096 per side before tracing.
     attr_reader :image
+    # Comma-separated list of 1 to 32 distinct #RRGGBB brand colors. Locks all region colors to these exact hex values; transparency is preserved separately.
+    attr_reader :palette
+    # preserve keeps the original background (default). auto removes uniform solid or fake checkerboard backgrounds on flat graphics and logos, keeps white badge interiors and opens letter counters. On photos, auto isolates the subject when possible. Transparent images keep their alpha. graphic applies deterministic border and checkerboard removal to logos, badges and shaded graphics on a uniform sheet.
+    attr_reader :remove_background
+    # Set to true to remove only a detected fake checkerboard. Use only with remove_background omitted or set to preserve.
+    attr_reader :remove_checkerboard
+    # Save the input and SVG for downloads and completed retries. With store=false, save the returned SVG immediately. Billing and operational metadata remain.
+    attr_reader :store
 
     def initialize(
+      enhance: UNSET,
+      geometric_snap: UNSET,
+      geometry_snap: UNSET,
       idempotency_key: UNSET,
-      image:
+      image:,
+      palette: UNSET,
+      remove_background: UNSET,
+      remove_checkerboard: UNSET,
+      store: UNSET
     )
       super(
+        enhance: enhance,
+        geometric_snap: geometric_snap,
+        geometry_snap: geometry_snap,
         idempotency_key: idempotency_key,
-        image: image
+        image: image,
+        palette: palette,
+        remove_background: remove_background,
+        remove_checkerboard: remove_checkerboard,
+        store: store
       )
     end
   end

@@ -57,4 +57,4 @@ File.binwrite('logo.pdf', client.download(result.conversion_id, 'pdf'))
 
 ---
 
-Apache-2.0 · Source & tests in [vectali/api-tooling](https://github.com/vectali/api-tooling) (`v0.4.1`).
+Apache-2.0 · Source & tests in [vectali/api-tooling](https://github.com/vectali/api-tooling) (`v0.5.0`).
